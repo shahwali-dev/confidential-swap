@@ -1,0 +1,96 @@
+# ============================================
+# OS and Editor Files
+# ============================================
+.DS_Store
+*.pem
+*.log
+*.swp
+*.swo
+*~
+
+# ============================================
+# Dependencies
+# ============================================
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ============================================
+# Environment Files (SECURITY)
+# ============================================
+.env
+.env.*
+!.env.example
+*.env.local
+*.env.*.local
+
+# ============================================
+# Build Outputs
+# ============================================
+/build
+/dist
+/out
+/.next/
+/artifacts/
+/cache/
+/coverage/
+/coverage.json
+/typechain/
+/typechain-types/
+
+# ============================================
+# Hardhat & Ignition
+# ============================================
+cache/
+artifacts/
+ignition/deployments/chain-31337/
+ignition/deployments/chain-11155111/
+offchain-services.log
+.hardhat-network-instances.json
+console-history.txt
+
+# ============================================
+# Testing
+# ============================================
+/coverage
+/coverage.json
+/test-results
+
+# ============================================
+# Next.js
+# ============================================
+.next/
+out/
+dist/
+.nx/
+
+# ============================================
+# TypeScript
+# ============================================
+*.tsbuildinfo
+next-env.d.ts
+
+# ============================================
+# Debug & Logs
+# ============================================
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ============================================
+# Misc
+# ============================================
+.vercel
+*.tgz
+.DS_Store
+*.pem
+*.swp
+*.swo
+*~
