@@ -155,17 +155,18 @@ export default function Home() {
 
   // Load Contract
   const loadContract = async () => {
-    if (!contractAddress) {
-      showToast("error", "Please enter contract address");
-      return;
-    }
-
     try {
       setLoading(true);
 
       const apiKey = process.env.NEXT_PUBLIC_INFURA_API_KEY;
       if (!apiKey) {
         showToast("error", "API Key not configured");
+        return;
+      }
+
+      const address = contractAddress || process.env.NEXT_PUBLIC_CONTRACT_ADDRESS;
+      if (!address) {
+        showToast("error", "Contract address not configured");
         return;
       }
 
@@ -176,17 +177,17 @@ export default function Home() {
 
       const [name, symbol, paused] = await Promise.all([
         publicClient.readContract({
-          address: contractAddress as `0x${string}`,
+          address: address as `0x${string}`,
           abi: CONTRACT_ABI,
           functionName: "name",
         }),
         publicClient.readContract({
-          address: contractAddress as `0x${string}`,
+          address: address as `0x${string}`,
           abi: CONTRACT_ABI,
           functionName: "symbol",
         }),
         publicClient.readContract({
-          address: contractAddress as `0x${string}`,
+          address: address as `0x${string}`,
           abi: CONTRACT_ABI,
           functionName: "paused",
         }),
@@ -195,6 +196,11 @@ export default function Home() {
       setTokenName(name as string);
       setTokenSymbol(symbol as string);
       setIsPaused(paused as boolean);
+
+      if (contractAddress !== address) {
+        setContractAddress(address);
+      }
+
       showToast("success", "Contract loaded!");
     } catch (error) {
       console.error("Load Contract Error:", error);
@@ -399,10 +405,10 @@ export default function Home() {
         {txStatus.type && (
           <div
             className={`fixed top-4 right-4 z-50 p-4 rounded-xl shadow-lg border ${txStatus.type === "success"
-                ? "bg-green-500/90 border-green-400 text-white"
-                : txStatus.type === "error"
-                  ? "bg-red-500/90 border-red-400 text-white"
-                  : "bg-blue-500/90 border-blue-400 text-white"
+              ? "bg-green-500/90 border-green-400 text-white"
+              : txStatus.type === "error"
+                ? "bg-red-500/90 border-red-400 text-white"
+                : "bg-blue-500/90 border-blue-400 text-white"
               }`}
           >
             {txStatus.message}
@@ -424,8 +430,8 @@ export default function Home() {
               onClick={connectWallet}
               disabled={loading}
               className={`px-8 py-3 rounded-xl font-semibold transition-all duration-300 ${isConnected
-                  ? "bg-green-500/20 text-green-400 border border-green-500/50"
-                  : "bg-gradient-to-r from-blue-500 to-cyan-500 text-white hover:scale-105"
+                ? "bg-green-500/20 text-green-400 border border-green-500/50"
+                : "bg-gradient-to-r from-blue-500 to-cyan-500 text-white hover:scale-105"
                 } disabled:opacity-50`}
             >
               {loading ? (
@@ -575,12 +581,12 @@ export default function Home() {
                   <div className="flex items-center gap-3">
                     <span
                       className={`text-sm font-medium ${tx.type === "mint"
-                          ? "text-green-400"
-                          : tx.type === "burn"
-                            ? "text-red-400"
-                            : tx.type === "pause"
-                              ? "text-yellow-400"
-                              : "text-cyan-400"
+                        ? "text-green-400"
+                        : tx.type === "burn"
+                          ? "text-red-400"
+                          : tx.type === "pause"
+                            ? "text-yellow-400"
+                            : "text-cyan-400"
                         }`}
                     >
                       {tx.type === "mint"
