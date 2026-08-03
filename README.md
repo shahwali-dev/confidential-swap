@@ -246,7 +246,7 @@ contract ConfidentialSwap is ERC7984, Ownable, Pausable {
 | **Live Demo** | [confidential-swap.vercel.app](https://confidential-swap.vercel.app/) |
 | **Smart Contract (Sepolia)** | [Etherscan](https://sepolia.etherscan.io/address/0x7C03537A5d78C307758933280D205718a62A68C6) |
 | **GitHub Repository** | [github.com/shahwali-dev/confidential-swap](https://github.com/shahwali-dev/confidential-swap) |
-| **Demo Video** | [YouTube](https://youtu.be/v3hSWPmctuE) |
+| **Demo Video** | [YouTube](https://youtu.be/zt0FPetf8Fg) |
 
 ---
 
@@ -268,5 +268,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-**Built for [iExec WTF Hackathon](https://hackathon.iex.ec/) | Write The Future**  
+**Built for [iExec WTF Hackathon](https://dorahacks.io/hackathon/wtf-hackathon) | Write The Future**  
 **Engineered by [Shah Wali (shahwali-dev)](https://github.com/shahwali-dev)**
